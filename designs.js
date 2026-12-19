@@ -1,24 +1,20 @@
-// January System Design Sprint 2027 · content
-// Written by Tech Pillls. Own words and diagrams. External links were opened and checked on 2026-12-19.
+// System Design Master Sheet · Tech Pillls
+// Our own words and diagrams. Outside links were opened and checked on 2026-12-19.
 // Numbers marked "example" are interview assumptions, not real company figures.
 
-const SPRINT = {
-  start: "2027-01-04",
-  xp: { E: 10, M: 20, H: 40, revision: 30, mock: 50 },
-  weeks: [
-    { n: 1, title: "Building blocks", dates: "Jan 4 – 10", unlock: "2027-01-03" },
-    { n: 2, title: "Async & real-time", dates: "Jan 11 – 17", unlock: "2027-01-10" },
-    { n: 3, title: "Famous products", dates: "Jan 18 – 24", unlock: "2027-01-17" },
-    { n: 4, title: "Hard rounds + mock day", dates: "Jan 25 – 31", unlock: "2027-01-24" },
-  ],
-};
+const GROUPS = [
+  { n: 1, title: "Building blocks", blurb: "The pieces every design is made of." },
+  { n: 2, title: "Async & real-time", blurb: "Queues, streams, retries and live updates." },
+  { n: 3, title: "Famous products", blurb: "The apps interviewers love to ask about." },
+  { n: 4, title: "Hard rounds", blurb: "Senior-level depth: consistency, scale, AI." },
+];
 
 const HI = "https://www.hellointerview.com/learn/system-design/";
 
-const DAYS = [
-  // ───────────────────────────── WEEK 1 ─────────────────────────────
+const DESIGNS = [
+  // ── Building blocks
   {
-    id: 1, week: 1, date: "Jan 4", concept: "APIs & HTTP", design: "URL shortener", level: "E",
+    id: 1, group: 1, concept: "APIs & HTTP", design: "URL shortener", level: "E",
     followup: "One link goes viral. Now what?",
     notes: {
       concept: `<p>Every web request is a short letter. The client writes a <b>method</b> (GET, POST, PUT, DELETE), a <b>path</b> (<code>/urls/abc</code>), some <b>headers</b> and maybe a <b>body</b>. The server writes back a <b>status code</b> and a body.</p>
@@ -63,7 +59,7 @@ GET  /{code}      → 302  Location: <long_url>`,
     },
   },
   {
-    id: 2, week: 1, date: "Jan 5", concept: "SQL vs NoSQL · indexes", design: "Pastebin", level: "E",
+    id: 2, group: 1, concept: "SQL vs NoSQL · indexes", design: "Pastebin", level: "E",
     followup: "Pastes must expire. How?",
     notes: {
       concept: `<p><b>SQL</b> databases store rows in tables with a fixed schema. They give you joins and transactions. <b>NoSQL</b> stores (key-value, document, wide-column) give up some of that to spread data over many machines easily.</p>
@@ -107,7 +103,7 @@ GET  /pastes/{id}  → 200 content   |  404 if missing or expired`,
     },
   },
   {
-    id: 3, week: 1, date: "Jan 6", concept: "Caching", design: "Game leaderboard", level: "M",
+    id: 3, group: 1, concept: "Caching", design: "Game leaderboard", level: "M",
     followup: "10M players. Live rank?",
     notes: {
       concept: `<p>A <b>cache</b> keeps hot answers in fast memory so you don't recompute or re-read them.</p>
@@ -149,7 +145,7 @@ Redis sorted set "lb:global":  member = player_id, score = score`,
     },
   },
   {
-    id: 4, week: 1, date: "Jan 7", concept: "Load balancing", design: "Rate limiter", level: "M",
+    id: 4, group: 1, concept: "Load balancing", design: "Rate limiter", level: "M",
     followup: "Across 50 servers?",
     notes: {
       concept: `<p>A <b>load balancer</b> spreads requests over many servers and stops sending to the ones that fail their <b>health checks</b>.</p>
@@ -192,7 +188,7 @@ Over the limit:    429  Retry-After: 30`,
     },
   },
   {
-    id: 5, week: 1, date: "Jan 8", concept: "Replication · consistency", design: "Distributed cache", level: "M",
+    id: 5, group: 1, concept: "Replication · consistency", design: "Distributed cache", level: "M",
     followup: "A node dies. Lost data?",
     notes: {
       concept: `<p><b>Replication</b> keeps copies of data on several machines.</p>
@@ -210,7 +206,7 @@ PUT    /cache/{key}   { "value": "...", "ttl": 300 }
 DELETE /cache/{key}
 (In practice a client library talks to the nodes directly.)`,
       data: `Each node: hash map + LRU list in memory
-Client:    hash(key) → which node (consistent hashing, tomorrow's topic)
+Client:    hash(key) → which node (consistent hashing, see Key-value store)
 Each shard: 1 primary + 1-2 replicas`,
       diagram: `flowchart TD
   A[App + cache client] -->|hash key| P1[(Shard 1 primary)]
@@ -236,7 +232,7 @@ Each shard: 1 primary + 1-2 replicas`,
     },
   },
   {
-    id: 6, week: 1, date: "Jan 9", concept: "Sharding · consistent hashing", design: "Key-value store", level: "H",
+    id: 6, group: 1, concept: "Sharding · consistent hashing", design: "Key-value store", level: "H",
     followup: "Add a node, no downtime?",
     notes: {
       concept: `<p><b>Sharding</b> splits data across machines by key. The naive way, <code>hash(key) % N</code>, breaks when N changes: almost every key moves.</p>
@@ -278,7 +274,7 @@ On disk: write-ahead log → memtable → SSTables (an LSM tree)`,
     },
   },
   {
-    id: 7, week: 1, date: "Jan 10", concept: "Blob storage · CDN", design: "Dropbox", level: "M",
+    id: 7, group: 1, concept: "Blob storage · CDN", design: "Dropbox", level: "M",
     followup: "Upload fails at 90%?",
     notes: {
       concept: `<p><b>Blob (object) storage</b> stores files as objects: a key plus bytes. It's cheap and very durable, but not a file system you edit in place.</p>
@@ -321,50 +317,27 @@ blob storage: one object per chunk (same hash → stored once)`,
       ],
     },
   },
-  // ───────────────────────────── WEEK 2 ─────────────────────────────
-  { id: 8, week: 2, date: "Jan 11", concept: "Message queues", design: "Notification system", level: "M", followup: "Never send it twice?" },
-  { id: 9, week: 2, date: "Jan 12", concept: "Event streams · Kafka", design: "Ad-click counter", level: "H", followup: "Exact counts for billing?" },
-  { id: 10, week: 2, date: "Jan 13", concept: "Idempotency · retries", design: "Payment system", level: "H", followup: "Request timed out. Charge again?" },
-  { id: 11, week: 2, date: "Jan 14", concept: "WebSockets · presence", design: "WhatsApp", level: "M", followup: "The user is offline?" },
-  { id: 12, week: 2, date: "Jan 15", concept: "Pub/sub fan-out", design: "Live comments", level: "M", followup: "1M viewers on one stream?" },
-  { id: 13, week: 2, date: "Jan 16", concept: "Fan-out on write vs read", design: "News feed", level: "M", followup: "A celebrity with 50M followers?" },
-  { id: 14, week: 2, date: "Jan 17", concept: "Inverted index", design: "Post search", level: "M", followup: "Find a post from 1 s ago?" },
-  // ───────────────────────────── WEEK 3 ─────────────────────────────
-  { id: 15, week: 3, date: "Jan 18", concept: "Tries · prefix search", design: "Search typeahead", level: "M", followup: "Under 100 ms per keystroke?" },
-  { id: 16, week: 3, date: "Jan 19", concept: "Real-time matching", design: "Uber", level: "H", followup: "Two riders, one driver?" },
-  { id: 17, week: 3, date: "Jan 20", concept: "Video upload & streaming", design: "YouTube", level: "H", followup: "Slow phone network?" },
-  { id: 18, week: 3, date: "Jan 21", concept: "Contention · locking", design: "Ticketmaster", level: "H", followup: "1M fans, 50K seats, 1 second?" },
-  { id: 19, week: 3, date: "Jan 22", concept: "Geospatial index", design: "Yelp (nearby)", level: "M", followup: "Dense city vs empty desert?" },
-  { id: 20, week: 3, date: "Jan 23", concept: "Crawling at scale", design: "Web crawler", level: "M", followup: "Don't crawl a site to death?" },
-  { id: 21, week: 3, date: "Jan 24", concept: "Top-K counting", design: "Trending videos", level: "H", followup: "Top 10 for the last hour?" },
-  // ───────────────────────────── WEEK 4 ─────────────────────────────
-  { id: 22, week: 4, date: "Jan 25", concept: "Collaborative editing", design: "Google Docs", level: "H", followup: "Two people type the same word?" },
-  { id: 23, week: 4, date: "Jan 26", concept: "Scheduling · leader election", design: "Job scheduler", level: "H", followup: "Run each job exactly once?" },
-  { id: 24, week: 4, date: "Jan 27", concept: "Time-series data", design: "Metrics monitoring", level: "H", followup: "Alert within 10 s?" },
-  { id: 25, week: 4, date: "Jan 28", concept: "LLM serving · streaming", design: "ChatGPT", level: "H", followup: "1M users ask at once?" },
-  { id: 26, week: 4, date: "Jan 29", concept: "Sandboxing", design: "LeetCode judge", level: "M", followup: "Someone submits an infinite loop?" },
-  {
-    id: 27, week: 4, date: "Jan 30", concept: "Revision", design: "Redo your 3 weakest designs", level: "revision",
-    special: `<p>Pick the 3 days you ticked last, or felt worst about. For each one, set a 35-minute timer and redo it <b>from a blank page</b>: no peeking at the notes.</p>
-<p>Then score yourself 0–2 on each line:</p>
-<ul><li>I asked about requirements and scale before drawing anything</li>
-<li>My API and data model match the requirements</li>
-<li>My diagram has a clear read path and write path</li>
-<li>I named at least 2 trade-offs, and what I chose</li>
-<li>I answered the follow-up without freezing</li></ul>
-<p><b>8+ / 10</b>: ready. <b>Under 6</b>: redo that one again on Jan 31 before the mocks.</p>`,
-  },
-  {
-    id: 28, week: 4, date: "Jan 31", concept: "Mock day", design: "2 mocks × 45 min", level: "mock",
-    special: `<p>Two full mocks today. Use a friend, a study group or an online mock partner. One plays the interviewer and reads the script below.</p>
-<h4>Interviewer script (45 min)</h4>
-<ol><li><b>0–5 min</b>: "Design &lt;pick any sprint question you didn't redo yesterday&gt;." Answer only what they ask.</li>
-<li><b>5–10</b>: they should list requirements and do rough numbers. If not, ask "How many users?"</li>
-<li><b>10–25</b>: API, data, diagram. Ask "Walk me through one request end to end."</li>
-<li><b>25–40</b>: push on one weak spot. Use that day's follow-up question, then "What breaks at 10×?"</li>
-<li><b>40–45</b>: "What would you do with one more week?"</li></ol>
-<h4>Scorecard (interviewer fills it in)</h4>
-<ul><li>Drove the conversation (didn't wait to be led)</li><li>Clear requirements and scale</li><li>Sound high-level design</li><li>Depth on at least one component</li><li>Talked about trade-offs, not only "the answer"</li><li>Calm under the follow-up</li></ul>
-<p>Swap roles for mock #2. Then write down your <b>top 3 fixes</b> for February.</p>`,
-  },
+  // ── Async & real-time
+  { id: 8, group: 2, concept: "Message queues", design: "Notification system", level: "M", followup: "Never send it twice?" },
+  { id: 9, group: 2, concept: "Event streams · Kafka", design: "Ad-click counter", level: "H", followup: "Exact counts for billing?" },
+  { id: 10, group: 2, concept: "Idempotency · retries", design: "Payment system", level: "H", followup: "Request timed out. Charge again?" },
+  { id: 11, group: 2, concept: "WebSockets · presence", design: "WhatsApp", level: "M", followup: "The user is offline?" },
+  { id: 12, group: 2, concept: "Pub/sub fan-out", design: "Live comments", level: "M", followup: "1M viewers on one stream?" },
+  { id: 13, group: 2, concept: "Fan-out on write vs read", design: "News feed", level: "M", followup: "A celebrity with 50M followers?" },
+  { id: 14, group: 2, concept: "Inverted index", design: "Post search", level: "M", followup: "Find a post from 1 s ago?" },
+  // ── Famous products
+  { id: 15, group: 3, concept: "Tries · prefix search", design: "Search typeahead", level: "M", followup: "Under 100 ms per keystroke?" },
+  { id: 16, group: 3, concept: "Real-time matching", design: "Uber", level: "H", followup: "Two riders, one driver?" },
+  { id: 17, group: 3, concept: "Video upload & streaming", design: "YouTube", level: "H", followup: "Slow phone network?" },
+  { id: 18, group: 3, concept: "Contention · locking", design: "Ticketmaster", level: "H", followup: "1M fans, 50K seats, 1 second?" },
+  { id: 19, group: 3, concept: "Geospatial index", design: "Yelp (nearby)", level: "M", followup: "Dense city vs empty desert?" },
+  { id: 20, group: 3, concept: "Crawling at scale", design: "Web crawler", level: "M", followup: "Don't crawl a site to death?" },
+  { id: 21, group: 3, concept: "Top-K counting", design: "Trending videos", level: "H", followup: "Top 10 for the last hour?" },
+  // ── Hard rounds
+  { id: 22, group: 4, concept: "Collaborative editing", design: "Google Docs", level: "H", followup: "Two people type the same word?" },
+  { id: 23, group: 4, concept: "Scheduling · leader election", design: "Job scheduler", level: "H", followup: "Run each job exactly once?" },
+  { id: 24, group: 4, concept: "Time-series data", design: "Metrics monitoring", level: "H", followup: "Alert within 10 s?" },
+  { id: 25, group: 4, concept: "LLM serving · streaming", design: "ChatGPT", level: "H", followup: "1M users ask at once?" },
+  { id: 26, group: 4, concept: "Sandboxing", design: "LeetCode judge", level: "M", followup: "Someone submits an infinite loop?" },
 ];
+

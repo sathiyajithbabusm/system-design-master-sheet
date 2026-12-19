@@ -100,7 +100,13 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 pre.code { white-space: pre-wrap; word-break: break-word; background: #0E1522; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 13.5px; color: #CFE8F5; margin: 8px 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .two h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink2); letter-spacing: .06em; text-transform: uppercase; }
-.diagram { background: #0E1522; border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; text-align: center; }
+.diagram { background: #0E1522; border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; text-align: center; -webkit-overflow-scrolling: touch; }
+.diagram { cursor: zoom-in; position: relative; }
+.zoomhint { font: 600 11px/1 "SF Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--hero); margin-top: 8px; }
+.zoom { position: fixed; inset: 0; z-index: 20; background: #0B1018; display: flex; flex-direction: column; }
+.zoom .zclose { align-self: flex-end; margin: 14px; }
+.zwrap { flex: 1; overflow: auto; padding: 10px 16px 40px; -webkit-overflow-scrolling: touch; }
+.zwrap svg { display: block; margin: 0 auto; max-width: none; }
 details.dd { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: var(--card2); }
 details.dd summary { cursor: pointer; font-weight: 700; list-style: none; }
 details.dd summary::before { content: "+ "; color: var(--hero); }
@@ -134,3 +140,13 @@ table.nums td:last-child { text-align: right; color: var(--hero); font-family: "
   .row { grid-template-columns: 56px 1fr auto; gap: 10px; padding: 10px; }
   .des { font-size: 16px; }
 }
+
+/* filters */
+.filters { display: flex; gap: 10px; margin: 22px 0 6px; flex-wrap: wrap; }
+.filters input { flex: 1; min-width: 180px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1.5px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px 14px; outline: none; }
+.filters input:focus { border-color: var(--hero); box-shadow: 0 0 20px rgba(63,208,255,.2); }
+.seg { display: flex; gap: 6px; }
+.seg button { font: 600 14px/1 "SF Mono", ui-monospace, monospace; color: var(--ink2); padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); cursor: pointer; }
+.seg button.on { color: var(--bg); background: var(--hero); border-color: var(--hero); }
+#list .weekhead { margin-top: 18px; }
+.dpill { font-size: 15px; }

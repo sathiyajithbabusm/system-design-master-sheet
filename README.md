@@ -1,28 +1,28 @@
 # Start 2027 system-design interview-ready
 
-**A free 28-day System Design Sprint · Jan 4 – 31, 2027 · 26 classic designs · 1 mock day · 800 XP**
+**The free System Design Master Sheet: 26 classic interview designs in one place.**
 
-👉 **Open the interactive site:** https://sathiyajithbabusm.github.io/system-design-sprint-2027/
+👉 **Open the interactive sheet:** https://sathiyajithbabusm.github.io/system-design-master-sheet/
 
-Each day has one concept and one classic design question, taking about 45–60 minutes. You draw boxes and arrows; there's no code to write.
+Every design comes with:
+- **The concept in 5 minutes**, in plain words with an everyday analogy
+- **Requirements**: functional and non-functional
+- **API** and **data model**
+- **A high-level diagram** (tap to enlarge)
+- **Deep dives** to say out loud: the trade-offs interviewers look for
+- **The interviewer's follow-up question.** Try it yourself first, then reveal the model answer
+- **Common mistakes** and **free further reading** (checked links)
 
-What you get on the site:
-- **A 45-minute drill timer** for each day: Requirements → API → Data → Diagram → Deep dive → Follow-up
-- **Notes for each day**: the concept in plain words, requirements, API, data model, a diagram, deep dives and common mistakes
-- **The interviewer's follow-up question** from the reel. Try it yourself first, then reveal the model answer
-- **Free further reading**: 2–3 checked links for every day
-- **XP, streaks and progress**, saved on your own device
+You also get the 5-step framework for any design question, a 45-minute drill timer, a cheat sheet of rough numbers, a mock interview kit (interviewer script + scorecard), search, Easy/Medium/Hard filters, and a progress tracker saved on your device.
 
-New notes go live every Sunday: Week 2 on Jan 10, Week 3 on Jan 17, Week 4 on Jan 24.
+| Section | Designs |
+|---|---|
+| Building blocks | URL shortener · Pastebin · Game leaderboard · Rate limiter · Distributed cache · Key-value store · Dropbox |
+| Async & real-time | Notification system · Ad-click counter · Payment system · WhatsApp · Live comments · News feed · Post search |
+| Famous products | Search typeahead · Uber · YouTube · Ticketmaster · Yelp (nearby) · Web crawler · Trending videos |
+| Hard rounds | Google Docs · Job scheduler · Metrics monitoring · ChatGPT · LeetCode judge |
 
-| Week | Dates | Theme | Designs |
-|---|---|---|---|
-| 1 | Jan 4 – 10 | Building blocks | URL shortener · Pastebin · Game leaderboard · Rate limiter · Distributed cache · Key-value store · Dropbox |
-| 2 | Jan 11 – 17 | Async & real-time | Notification system · Ad-click counter · Payment system · WhatsApp · Live comments · News feed · Post search |
-| 3 | Jan 18 – 24 | Famous products | Search typeahead · Uber · YouTube · Ticketmaster · Yelp (nearby) · Web crawler · Trending videos |
-| 4 | Jan 25 – 31 | Hard rounds + mock day | Google Docs · Job scheduler · Metrics monitoring · ChatGPT · LeetCode judge · Revision · Mock day |
-
-⭐ **Star this repo** to keep it, and send it to the friend you'll do the Jan 31 mocks with.
+⭐ **Star this repo** to keep it, and send it to the friend you're preparing with.
 
 Made by **Tech Pillls**: [Instagram](https://www.instagram.com/techpillls/) · [YouTube](https://www.youtube.com/channel/UCdToNg1jUGJIh1_4xRCCzHg)
 
